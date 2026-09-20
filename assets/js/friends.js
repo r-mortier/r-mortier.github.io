@@ -1,5 +1,5 @@
 const friends = [
-  { name: "emir", note: "the one and only", color: "#ffd93d", image: "assets/img/black.png", pinned: true },
+  { name: "emir", note: "the one and only", color: "#ffd93d", image: "assets/img/emir.png", pinned: true },
 ];
 
 function friendCard(friend) {

@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0b0f" />
+    <meta name="theme-color" content="#0b090a" />
+    <meta name="description" content="A small corner of the internet belonging to R." />
     <meta property="og:title" content="@whaeeeeeee" />
     <meta property="og:description" content="A small corner of the internet." />
     <meta property="og:image" content="assets/img/pfp.jpg" />
-    <title>@whaeeeeeee</title>
+    <title>R. — @whaeeeeeee</title>
     <link rel="shortcut icon" href="assets/img/pfp.jpg" type="image/x-icon" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/themes.css" />
@@ -15,11 +16,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
   </head>
   <body>
-    <div id="loading-screen" class="loading-screen">
+    <div id="loading-screen" class="loading-screen" aria-label="Loading">
       <div class="loading-content">
         <div class="loading-avatar-wrapper">
           <div class="loading-avatar-glow"></div>
-          <img id="loading-pfp" src="assets/img/pfp.jpg" alt="whaeeeeeee" />
+          <img id="loading-pfp" src="assets/img/pfp.jpg" alt="" />
           <div class="loading-ring"></div>
         </div>
         <div class="loading-progress-container">
@@ -29,52 +30,109 @@
       </div>
     </div>
 
-    <main>
-      <header class="profile-card">
-        <div class="profile-orbit"><img id="dc-pfp" src="assets/img/pfp.jpg" alt="whaeeeeeee profile picture" /></div>
-        <span class="eyebrow">PERSONAL SPACE / 01</span>
-        <h1 id="who">R.</h1>
-        <p id="footer">#onthegrind</p>
-      </header>
-
-      <section class="mix-card" aria-label="Music mix">
-        <div class="section-heading"><span><i class="fa-solid fa-waveform-lines"></i> my mix</span><small id="track-count">x tracks</small></div>
-        <div class="now-playing">
-          <div class="record-art" id="record-art"><img id="record-art-current" src="assets/img/pfp.jpg" alt="" /><img id="record-art-next" src="assets/img/pfp.jpg" alt="" /></div>
-          <div class="track-copy"><span class="eyebrow">NOW PLAYING</span><strong id="track-title">Choose a track</strong><span id="track-artist">the mix is ready</span></div>
-          <span id="track-time">0:00</span>
-        </div>
-        <input type="range" id="seek-bar" value="0" min="0" max="100" step="1" aria-label="Track progress" />
-        <div class="mix-controls">
-          <button id="prev" aria-label="Previous track"><i class="fa-solid fa-backward-step"></i></button>
-          <button id="play-pause" class="primary-control" aria-label="Play mix"><i class="fa-solid fa-play"></i></button>
-          <button id="next" aria-label="Next track"><i class="fa-solid fa-forward-step"></i></button>
-          <button id="volume-button" aria-label="Toggle volume"><i class="fa-solid fa-volume-high"></i></button>
-          <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.35" aria-label="Volume" />
-        </div>
-      </section>
-
-      <section class="friends-section" aria-label="Friends">
-        <div class="section-heading"><span><i class="fa-solid fa-sparkles"></i> friends</span><small>the inner circle</small></div>
-        <div class="pinned-friend" id="pinned-friend"></div>
-        <div class="friends-window" id="friends-scroll-container">
-          <div class="friends-track" id="friends-track"></div>
-        </div>
-      </section>
-
-      <nav class="social-links" aria-label="Social links">
-        <a href="https://www.last.fm/user/RoboCookieOff" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-lastfm"></i><span>last.fm</span><small>@RoboCookieOff</small></a>
-        <a href="https://www.instagram.com/whaeeeeeee" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>instagram</span><small>@whaeeeeeee</small></a>
-        <a href="https://hub.docker.com/u/wxrned404" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-docker"></i><span>docker</span><small>@wxrned404</small></a>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="R. home"><span>R.</span><i></i></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#home" data-section="home">home</a>
+        <a class="nav-link" href="#about" data-section="about">about</a>
+        <a class="nav-link" href="#mix" data-section="mix">mix</a>
+        <a class="nav-link" href="#friends" data-section="friends">circle</a>
       </nav>
+      <a class="header-social" href="#social">connect <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section id="home" class="page-section hero-section" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-dot"></span> personal space / 01</p>
+          <h1 id="hero-title">R<span class="accent">.</span></h1>
+          <p class="hero-tagline">Curious mind.<br /><em>Constantly in motion.</em></p>
+          <a class="scroll-cue" href="#about"><span>scroll to explore</span><i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+        <div class="hero-portrait">
+          <div class="portrait-halo"></div>
+          <div class="portrait-frame"><img id="dc-pfp" src="assets/img/pfp.jpg" alt="R. profile picture" /></div>
+          <span class="portrait-label">currently<br /><strong>#onthegrind</strong></span>
+        </div>
+        <span class="section-index">01 <i></i> 04</span>
+      </section>
+
+      <section id="about" class="page-section about-section" aria-labelledby="about-title">
+        <div class="section-intro">
+          <p class="kicker">a little context</p>
+          <h2 id="about-title">The person<br /><em>behind the pixels.</em></h2>
+        </div>
+        <div class="about-content">
+          <p class="lead">Hey, I'm R. — a digital wanderer, music obsessive, and builder of things that make the internet feel a little more personal.</p>
+          <p>This is my small corner of the web: a place for the sounds I keep close, the people who make the days brighter, and whatever I'm learning next.</p>
+          <div class="about-meta"><span><b>01</b> always learning</span><span><b>02</b> always listening</span></div>
+        </div>
+        <span class="section-index">02 <i></i> 04</span>
+      </section>
+
+      <section id="mix" class="page-section mix-section" aria-labelledby="mix-title">
+        <div class="section-intro">
+          <p class="kicker">the soundtrack</p>
+          <h2 id="mix-title">Press play.<br /><em>Stay a while.</em></h2>
+        </div>
+        <div class="mix-card">
+          <div class="section-heading"><span><i class="fa-solid fa-waveform-lines"></i> my mix</span><small id="track-count">x tracks</small></div>
+          <div class="now-playing">
+            <div class="record-art" id="record-art"><img id="record-art-current" src="assets/img/pfp.jpg" alt="" /><img id="record-art-next" src="assets/img/pfp.jpg" alt="" /></div>
+            <div class="track-copy"><span class="eyebrow">NOW PLAYING</span><strong id="track-title">Choose a track</strong><span id="track-artist">the mix is ready</span></div>
+            <span id="track-time">0:00</span>
+          </div>
+          <input type="range" id="seek-bar" value="0" min="0" max="100" step="1" aria-label="Track progress" />
+          <div class="mix-controls">
+            <button id="prev" aria-label="Previous track"><i class="fa-solid fa-backward-step"></i></button>
+            <button id="play-pause" class="primary-control" aria-label="Play mix"><i class="fa-solid fa-play"></i></button>
+            <button id="next" aria-label="Next track"><i class="fa-solid fa-forward-step"></i></button>
+            <button id="volume-button" aria-label="Toggle volume"><i class="fa-solid fa-volume-high"></i></button>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.15" aria-label="Volume" />
+          </div>
+        </div>
+        <span class="section-index">03 <i></i> 04</span>
+      </section>
+
+      <section id="friends" class="page-section friends-section" aria-labelledby="friends-title">
+        <div class="section-intro">
+          <p class="kicker">the inner circle</p>
+          <h2 id="friends-title">Good people<br /><em>make good days.</em></h2>
+        </div>
+        <div class="friends-content">
+          <div class="pinned-friend" id="pinned-friend"></div>
+          <div class="friends-window" id="friends-scroll-container"><div class="friends-track" id="friends-track"></div></div>
+          <p class="friends-note">A few of the humans I’m lucky to know.</p>
+        </div>
+        <span class="section-index">04 <i></i> 04</span>
+      </section>
+
+      <section id="social" class="page-section social-section" aria-labelledby="social-title">
+        <p class="kicker">find me elsewhere</p>
+        <h2 id="social-title">Let's connect<span class="accent">.</span></h2>
+        <nav class="social-links" aria-label="Social links">
+          <a href="https://www.last.fm/user/RoboCookieOff" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-lastfm"></i><span>last.fm</span><small>@RoboCookieOff</small><b aria-hidden="true">↗</b></a>
+          <a href="https://www.instagram.com/whaeeeeeee" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>instagram</span><small>@whaeeeeeee</small><b aria-hidden="true">↗</b></a>
+          <a href="https://hub.docker.com/u/wxrned404" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-docker"></i><span>docker</span><small>@wxrned404</small><b aria-hidden="true">↗</b></a>
+        </nav>
+        <footer>© 2026 R. <span>made with curiosity + too much music</span></footer>
+      </section>
     </main>
 
-    <canvas id="particles-canvas"></canvas>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
     <audio id="audio" preload="metadata"></audio>
     <script src="assets/js/loadAssets.js"></script>
     <script src="assets/js/player.js"></script>
-    <!-- <script src="assets/js/friends.js"></script> -->
+    <script src="assets/js/friends.js"></script>
     <script src="assets/js/loading.js"></script>
     <script src="assets/js/particles.js"></script>
+    <script>
+      const sections = document.querySelectorAll(".page-section");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.section === entry.target.id));
+      }), { threshold: 0.55 });
+      sections.forEach((section) => observer.observe(section));
+    </script>
   </body>
 </html>
