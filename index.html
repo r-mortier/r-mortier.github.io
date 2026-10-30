@@ -120,12 +120,15 @@
     </main>
 
     <canvas id="particles-canvas" aria-hidden="true"></canvas>
+    <canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
+    <div id="custom-cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
     <audio id="audio" preload="metadata"></audio>
     <script src="assets/js/loadAssets.js"></script>
     <script src="assets/js/player.js"></script>
     <script src="assets/js/friends.js"></script>
     <script src="assets/js/loading.js"></script>
     <script src="assets/js/particles.js"></script>
+    <script src="assets/js/cursorTrail.js"></script>
     <script>
       const sections = document.querySelectorAll(".page-section");
       const navLinks = document.querySelectorAll(".nav-link");
