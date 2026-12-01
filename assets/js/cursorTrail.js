@@ -6,16 +6,52 @@ class CursorTrail {
     this.points = [];
     this.frame = null;
     this.maxAge = 420;
+    this.trackedIframes = new WeakSet();
 
     if (!matchMedia("(pointer: fine)").matches) return;
 
     document.documentElement.classList.add("has-custom-cursor");
+    const setIframeHover = (isHovering, event) => {
+      this.cursor?.classList.toggle("is-over-iframe", isHovering);
+      this.cursor?.classList.remove("is-hovering");
+      if (isHovering) {
+        this.points.length = 0;
+        this.ctx?.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      } else {
+        this.cursor?.style.setProperty("--cursor-x", `${event.clientX}px`);
+        this.cursor?.style.setProperty("--cursor-y", `${event.clientY}px`);
+      }
+    };
+    const trackIframe = (iframe) => {
+      if (this.trackedIframes.has(iframe)) return;
+      this.trackedIframes.add(iframe);
+      iframe.addEventListener("pointerenter", (event) => setIframeHover(true, event));
+      iframe.addEventListener("pointerleave", (event) => {
+        const hoveredFrame = document.elementFromPoint(event.clientX, event.clientY)?.closest("iframe");
+        if (hoveredFrame !== iframe) setIframeHover(false, event);
+      });
+    };
+    document.querySelectorAll("iframe").forEach(trackIframe);
+    new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => {
+      if (node instanceof HTMLIFrameElement) trackIframe(node);
+      else if (node instanceof Element) node.querySelectorAll("iframe").forEach(trackIframe);
+    }))).observe(document.documentElement, { childList: true, subtree: true });
+
     window.addEventListener("pointermove", (event) => {
       this.cursor?.style.setProperty("--cursor-x", `${event.clientX}px`);
       this.cursor?.style.setProperty("--cursor-y", `${event.clientY}px`);
     }, { passive: true });
     document.addEventListener("pointerover", (event) => {
-      this.cursor?.classList.toggle("is-hovering", Boolean(event.target.closest("a, button, [role='button']")));
+      const isIframe = event.target instanceof HTMLIFrameElement;
+      this.cursor?.classList.toggle("is-over-iframe", isIframe);
+      this.cursor?.classList.toggle("is-hovering", !isIframe && Boolean(event.target.closest("a, button, [role='button']")));
+      if (isIframe) {
+        this.points.length = 0;
+        this.ctx?.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      } else {
+        this.cursor?.style.setProperty("--cursor-x", `${event.clientX}px`);
+        this.cursor?.style.setProperty("--cursor-y", `${event.clientY}px`);
+      }
     });
     window.addEventListener("pointerdown", () => this.cursor?.classList.add("is-pressed"));
     window.addEventListener("pointerup", () => this.cursor?.classList.remove("is-pressed"));

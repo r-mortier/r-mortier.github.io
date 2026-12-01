@@ -35,6 +35,7 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a class="nav-link is-active" href="#home" data-section="home">home</a>
         <a class="nav-link" href="#about" data-section="about">about</a>
+        <a class="nav-link" href="#news" data-section="news">news</a>
         <a class="nav-link" href="#mix" data-section="mix">mix</a>
         <a class="nav-link" href="#friends" data-section="friends">circle</a>
       </nav>
@@ -54,7 +55,7 @@
           <div class="portrait-frame"><img id="dc-pfp" src="assets/img/pfp.jpg" alt="R. profile picture" /></div>
           <span class="portrait-label">currently<br /><strong>#onthegrind</strong></span>
         </div>
-        <span class="section-index">01 <i></i> 04</span>
+        <span class="section-index">01 <i></i> 05</span>
       </section>
 
       <section id="about" class="page-section about-section" aria-labelledby="about-title">
@@ -67,7 +68,38 @@
           <p>This is my small corner of the web: a place for the sounds I keep close, the people who make the days brighter, and whatever I'm learning next.</p>
           <div class="about-meta"><span><b>01</b> always learning</span><span><b>02</b> always listening</span></div>
         </div>
-        <span class="section-index">02 <i></i> 04</span>
+        <span class="section-index">02 <i></i> 05</span>
+      </section>
+
+      <section id="news" class="page-section markets-section market-news-section" aria-labelledby="news-title">
+        <div class="section-intro">
+          <p class="kicker">the market pulse</p>
+          <h2 id="news-title">Stories moving<br /><em>the markets.</em></h2>
+        </div>
+        <div class="markets-content">
+          <div class="market-panel market-news-panel">
+            <div class="market-panel-heading">
+              <span><i class="fa-solid fa-newspaper"></i> global headlines</span>
+              <a class="market-watchlist-link" href="https://www.tradingview.com/news-flow/?watchlist=205660295" target="_blank" rel="noopener noreferrer">my watchlist <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+              {
+                "displayMode": "regular",
+                "feedMode": "all_symbols",
+                "colorTheme": "dark",
+                "isTransparent": true,
+                "locale": "en",
+                "width": "100%",
+                "height": "350"
+              }
+              </script>
+            </div>
+          </div>
+          <p class="market-disclaimer">Global market news provided by TradingView.</p>
+        </div>
+        <span class="section-index">03 <i></i> 05</span>
       </section>
 
       <section id="mix" class="page-section mix-section" aria-labelledby="mix-title">
@@ -91,7 +123,7 @@
             <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.15" aria-label="Volume" />
           </div>
         </div>
-        <span class="section-index">03 <i></i> 04</span>
+        <span class="section-index">04 <i></i> 05</span>
       </section>
 
       <section id="friends" class="page-section friends-section" aria-labelledby="friends-title">
@@ -104,7 +136,7 @@
           <div class="friends-window" id="friends-scroll-container"><div class="friends-track" id="friends-track"></div></div>
           <p class="friends-note">A few of the humans I’m lucky to know.</p>
         </div>
-        <span class="section-index">04 <i></i> 04</span>
+        <span class="section-index">05 <i></i> 05</span>
       </section>
 
       <section id="social" class="page-section social-section" aria-labelledby="social-title">
