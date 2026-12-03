@@ -34,12 +34,10 @@
       <a class="wordmark" href="#home" aria-label="R. home"><span>R.</span><i></i></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a class="nav-link is-active" href="#home" data-section="home">home</a>
-        <a class="nav-link" href="#about" data-section="about">about</a>
-        <a class="nav-link" href="#news" data-section="news">news</a>
+        <a class="nav-link" href="#terminal" data-section="terminal">terminal</a>
         <a class="nav-link" href="#mix" data-section="mix">mix</a>
         <a class="nav-link" href="#friends" data-section="friends">circle</a>
       </nav>
-      <a class="header-social" href="#social">connect <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
@@ -48,58 +46,40 @@
           <p class="kicker"><span class="kicker-dot"></span> personal space / 01</p>
           <h1 id="hero-title">R<span class="accent">.</span></h1>
           <p class="hero-tagline">Curious mind.<br /><em>Constantly in motion.</em></p>
-          <a class="scroll-cue" href="#about"><span>scroll to explore</span><i class="fa-solid fa-arrow-down"></i></a>
+          <a class="scroll-cue" href="#terminal"><span>scroll to explore</span><i class="fa-solid fa-arrow-down"></i></a>
         </div>
         <div class="hero-portrait">
           <div class="portrait-halo"></div>
           <div class="portrait-frame"><img id="dc-pfp" src="assets/img/pfp.jpg" alt="R. profile picture" /></div>
           <span class="portrait-label">currently<br /><strong>#onthegrind</strong></span>
         </div>
-        <span class="section-index">01 <i></i> 05</span>
+        <span class="section-index">01 <i></i> 04</span>
       </section>
 
-      <section id="about" class="page-section about-section" aria-labelledby="about-title">
+      <section id="terminal" class="page-section terminal-section" aria-labelledby="terminal-title">
         <div class="section-intro">
-          <p class="kicker">a little context</p>
-          <h2 id="about-title">The person<br /><em>behind the pixels.</em></h2>
+          <p class="kicker">a little more about me</p>
+          <h2 id="terminal-title">Curiosity,<br /><em>command line.</em></h2>
         </div>
-        <div class="about-content">
-          <p class="lead">Hey, I'm R. — a digital wanderer, music obsessive, and builder of things that make the internet feel a little more personal.</p>
-          <p>This is my small corner of the web: a place for the sounds I keep close, the people who make the days brighter, and whatever I'm learning next.</p>
-          <div class="about-meta"><span><b>01</b> always learning</span><span><b>02</b> always listening</span></div>
-        </div>
-        <span class="section-index">02 <i></i> 05</span>
-      </section>
-
-      <section id="news" class="page-section markets-section market-news-section" aria-labelledby="news-title">
-        <div class="section-intro">
-          <p class="kicker">the market pulse</p>
-          <h2 id="news-title">Stories moving<br /><em>the markets.</em></h2>
-        </div>
-        <div class="markets-content">
-          <div class="market-panel market-news-panel">
-            <div class="market-panel-heading">
-              <span><i class="fa-solid fa-newspaper"></i> global headlines</span>
-              <!-- <a class="market-watchlist-link" href="https://www.tradingview.com" target="_blank" rel="noopener noreferrer">tradingview <span aria-hidden="true">↗</span></a> -->
-            </div>
-            <div class="tradingview-widget-container">
-              <div class="tradingview-widget-container__widget"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
-              {
-                "displayMode": "regular",
-                "feedMode": "all_symbols",
-                "colorTheme": "dark",
-                "isTransparent": true,
-                "locale": "en",
-                "width": "100%",
-                "height": "350"
-              }
-              </script>
-            </div>
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>r@mortier.dev: ~</span>
+            <span class="terminal-status">interactive</span>
           </div>
-          <p class="market-disclaimer">Global market news provided by TradingView.</p>
+          <div class="terminal-body">
+            <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-relevant="additions text">
+              <p class="terminal-welcome">Welcome! Type <code>help</code> to explore.</p>
+            </div>
+            <form id="terminal-form" class="terminal-form" autocomplete="off">
+              <label for="terminal-input"><span aria-hidden="true">r@mortier.dev:~$</span><span class="sr-only">Enter a command</span></label>
+              <input id="terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="try: me interests" />
+              <button type="submit" class="sr-only">Run command</button>
+            </form>
+          </div>
+          <p class="terminal-hint">try <button type="button" class="terminal-suggestion" data-command="help">help</button> or <button type="button" class="terminal-suggestion" data-command="projects">projects</button></p>
         </div>
-        <span class="section-index">03 <i></i> 05</span>
+        <span class="section-index">02 <i></i> 04</span>
       </section>
 
       <section id="mix" class="page-section mix-section" aria-labelledby="mix-title">
@@ -123,31 +103,19 @@
             <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.15" aria-label="Volume" />
           </div>
         </div>
-        <span class="section-index">04 <i></i> 05</span>
+        <span class="section-index">03 <i></i> 04</span>
       </section>
 
-      <section id="friends" class="page-section friends-section" aria-labelledby="friends-title">
+      <section id="friends" class="page-section friends-section circle-section" aria-labelledby="friends-title">
         <div class="section-intro">
-          <p class="kicker">the inner circle</p>
-          <h2 id="friends-title">Good people<br /><em>make good days.</em></h2>
+          <p class="kicker">the people who make it personal</p>
+          <h2 id="friends-title">The inner<br /><em>circle.</em></h2>
         </div>
-        <div class="friends-content">
+        <div class="circle-feature">
+          <span class="circle-feature-label">a person worth knowing</span>
           <div class="pinned-friend" id="pinned-friend"></div>
-          <div class="friends-window" id="friends-scroll-container"><div class="friends-track" id="friends-track"></div></div>
-          <p class="friends-note">A few of the humans I’m lucky to know.</p>
         </div>
-        <span class="section-index">05 <i></i> 05</span>
-      </section>
-
-      <section id="social" class="page-section social-section" aria-labelledby="social-title">
-        <p class="kicker">find me elsewhere</p>
-        <h2 id="social-title">Let's connect<span class="accent">.</span></h2>
-        <nav class="social-links" aria-label="Social links">
-          <a href="https://www.last.fm/user/RoboCookieOff" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-lastfm"></i><span>last.fm</span><small>@RoboCookieOff</small><b aria-hidden="true">↗</b></a>
-          <a href="https://www.instagram.com/whaeeeeeee" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>instagram</span><small>@whaeeeeeee</small><b aria-hidden="true">↗</b></a>
-          <a href="https://hub.docker.com/u/wxrned404" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-docker"></i><span>docker</span><small>@wxrned404</small><b aria-hidden="true">↗</b></a>
-        </nav>
-        <footer>© 2026 R. <span>made with curiosity + too much music</span></footer>
+        <span class="section-index">04 <i></i> 04</span>
       </section>
     </main>
 
@@ -158,6 +126,7 @@
     <script src="assets/js/loadAssets.js"></script>
     <script src="assets/js/player.js"></script>
     <script src="assets/js/friends.js"></script>
+    <script src="assets/js/terminal.js"></script>
     <script src="assets/js/loading.js"></script>
     <script src="assets/js/particles.js"></script>
     <script src="assets/js/cursorTrail.js"></script>

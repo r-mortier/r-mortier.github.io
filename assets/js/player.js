@@ -16,7 +16,8 @@ const trackNames = [
   ["ADTurnUp", "majestic", "majestic"], ["LONOWN", "worry", "worry"], ["LONOWN", "starly", "starly"],
   ["SUNSHXNE", "I Lose It", "ILoseIt"], ["Yeat", "TURNMEUP", "TURNMEUP"], ["JBEE & Sillage", "90mph", "90mph"],
   ["PIXY", "SHINIGAMI", "SHINIGAMI"], ["blaze", "rock u", "rocku"], ["lucidbeatz", "Let U Go", "LetUGo"],
-  ["BenzMuzik", "Can I Be", "CanIBe"], ["The Kid LAROI", "NIGHTS LIKE THIS", "NightLikeThis"], ["NXY0TAR0", "Porsche", "Porsche_slowed"]
+  ["BenzMuzik", "Can I Be", "CanIBe"], ["The Kid LAROI", "NIGHTS LIKE THIS", "NightLikeThis"], ["NXY0TAR0", "Porsche", "Porsche_slowed"],
+  ["hakeemos", "poison x mylancore", "poisonxmylancore"], ["NXYOツ", "KINDER", "KINDER"]
 ].map(([artist, title, file]) => ({ artist, title, path: `assets/music/${file}.mp3` }));
 
 function shuffleTracks(tracks) {
