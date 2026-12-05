@@ -8,6 +8,7 @@ const timeEl = document.getElementById("track-time");
 const recordArt = document.getElementById("record-art");
 const artEl = document.getElementById("record-art-current");
 const nextArtEl = document.getElementById("record-art-next");
+const miniProgress = document.querySelector(".mini-progress span");
 const fallbackArt = "assets/img/black.png";
 
 const trackNames = [
@@ -54,6 +55,7 @@ function renderTrack() {
   titleEl.textContent = track.title;
   artistEl.textContent = track.artist;
   recordArt.classList.remove("is-crossfading");
+  miniProgress.style.width = "0%";
   if (!activeAudio.src || !activeAudio.src.endsWith(track.path)) activeAudio.src = track.path;
   document.getElementById("track-count").textContent = `${mixQueue.length} tracks`;
   loadArtwork(track, artEl);
@@ -341,6 +343,7 @@ volumeSlider.addEventListener("input", () => {
 seekBar.addEventListener("input", () => {
   if (crossfade) cancelCrossfade();
   seekBar.style.setProperty("--range-progress", seekBar.value);
+  miniProgress.style.width = `${seekBar.value}%`;
   if (activeAudio.duration) activeAudio.currentTime = Number(seekBar.value) / 100 * activeAudio.duration;
 });
 function handleTimeUpdate(event) {
@@ -348,6 +351,7 @@ function handleTimeUpdate(event) {
   if (activeAudio.duration) {
     seekBar.value = activeAudio.currentTime / activeAudio.duration * 100;
     seekBar.style.setProperty("--range-progress", seekBar.value);
+    miniProgress.style.width = `${seekBar.value}%`;
   }
   timeEl.textContent = `${formatTime(activeAudio.currentTime)} / ${formatTime(activeAudio.duration)}`;
   const timeRemaining = activeAudio.duration - activeAudio.currentTime;
@@ -400,3 +404,24 @@ volumeSlider.style.setProperty("--volume-progress", `${targetVolume * 100}`);
 renderTrack();
 activeAudio.load();
 preloadNext();
+
+const floatingPlayer = document.getElementById("floating-player");
+const playerExpandToggle = document.getElementById("player-expand-toggle");
+function setPlayerExpanded(expanded) {
+  floatingPlayer.classList.toggle("is-expanded", expanded);
+  floatingPlayer.classList.toggle("is-collapsed", !expanded);
+  playerExpandToggle.setAttribute("aria-expanded", String(expanded));
+  playerExpandToggle.setAttribute("aria-label", expanded ? "Hide player controls" : "Show player controls");
+}
+playerExpandToggle.addEventListener("click", () => {
+  setPlayerExpanded(!floatingPlayer.classList.contains("is-expanded"));
+});
+floatingPlayer.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    setPlayerExpanded(false);
+    playerExpandToggle.focus();
+  }
+});
+document.addEventListener("pointerdown", (event) => {
+  if (window.matchMedia("(max-width: 700px)").matches && !floatingPlayer.contains(event.target)) setPlayerExpanded(false);
+});
