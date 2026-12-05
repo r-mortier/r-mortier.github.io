@@ -12,6 +12,7 @@
     <link rel="shortcut icon" href="assets/img/pfp.jpg" type="image/x-icon" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/themes.css" />
+    <link rel="stylesheet" href="assets/css/market-ticker.css" />
     <script src="https://kit.fontawesome.com/b756c00e57.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
   </head>
@@ -32,6 +33,10 @@
 
     <header class="site-header">
       <a class="wordmark" href="#home" aria-label="R. home"><span>R.</span><i></i></a>
+      <div class="market-ticker" aria-label="Day trading news headlines">
+        <span class="ticker-live"><i></i> MARKET PULSE</span>
+        <div class="ticker-window"><div id="ticker-track" class="ticker-track"><span class="ticker-loading">Connecting to market headlines…</span></div></div>
+      </div>
       <nav class="site-nav" aria-label="Main navigation">
         <a class="nav-link is-active" href="#home" data-section="home">home</a>
         <a class="nav-link" href="#terminal" data-section="terminal">terminal</a>
@@ -119,6 +124,13 @@
       </section>
     </main>
 
+    <nav class="section-dots" aria-label="Page sections">
+      <a href="#home" class="section-dot is-active" data-section="home" aria-label="Go to home" aria-current="location"><span class="sr-only">Home</span></a>
+      <a href="#terminal" class="section-dot" data-section="terminal" aria-label="Go to terminal"><span class="sr-only">Terminal</span></a>
+      <a href="#mix" class="section-dot" data-section="mix" aria-label="Go to mix"><span class="sr-only">Mix</span></a>
+      <a href="#friends" class="section-dot" data-section="friends" aria-label="Go to circle"><span class="sr-only">Circle</span></a>
+    </nav>
+
     <canvas id="particles-canvas" aria-hidden="true"></canvas>
     <canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
     <div id="custom-cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
@@ -130,11 +142,21 @@
     <script src="assets/js/loading.js"></script>
     <script src="assets/js/particles.js"></script>
     <script src="assets/js/cursorTrail.js"></script>
+    <script src="assets/js/marketTicker.js"></script>
     <script>
       const sections = document.querySelectorAll(".page-section");
       const navLinks = document.querySelectorAll(".nav-link");
+      const sectionDots = document.querySelectorAll(".section-dot");
       const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.section === entry.target.id));
+        if (!entry.isIntersecting) return;
+        const activeSection = entry.target.id;
+        navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.section === activeSection));
+        sectionDots.forEach((dot) => {
+          const isActive = dot.dataset.section === activeSection;
+          dot.classList.toggle("is-active", isActive);
+          if (isActive) dot.setAttribute("aria-current", "location");
+          else dot.removeAttribute("aria-current");
+        });
       }), { threshold: 0.55 });
       sections.forEach((section) => observer.observe(section));
     </script>
