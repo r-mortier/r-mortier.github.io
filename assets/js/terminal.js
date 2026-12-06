@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("terminal-form");
   const input = document.getElementById("terminal-input");
   const output = document.getElementById("terminal-output");
+  const clearButton = document.getElementById("terminal-clear");
   if (!form || !input || !output) return;
 
   const history = [];
@@ -78,8 +79,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         break;
       case "projects":
-        addLine("Featured project: this personal corner of the web — a home for my story, music mix, friends, and links.");
-        addLine("Explore the page: about · mix · circle · connect.");
+        addLine("Featured project: this personal corner of the web — a home for my story, always-on music player, circle, and links.");
+        addLine("Explore: terminal · circle · connect, with music always at hand.");
         break;
       case "circle":
         addLine("A few of the humans I'm lucky to know:");
@@ -105,6 +106,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     runCommand(command);
     input.value = "";
+    input.focus();
+  });
+
+  clearButton?.addEventListener("click", () => {
+    output.replaceChildren();
     input.focus();
   });
 

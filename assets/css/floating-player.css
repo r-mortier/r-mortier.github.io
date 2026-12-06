@@ -1,5 +1,5 @@
 /* Persistent compact player with hover, keyboard and touch expansion. */
-.floating-player { position:fixed; z-index:12; left:22px; bottom:22px; width:min(360px,calc(100vw - 80px)); padding:13px 15px 11px; border:1px solid rgba(213,47,59,.4); background:linear-gradient(145deg,rgba(26,17,18,.97),rgba(12,10,10,.97)); box-shadow:0 16px 50px rgba(0,0,0,.42),inset 0 0 28px rgba(213,47,59,.05); backdrop-filter:blur(16px); transition:width .25s ease,box-shadow .25s ease,border-color .25s ease; }
+.floating-player { position:fixed; z-index:12; left:22px; bottom:22px; width:min(360px,calc(100vw - 80px)); padding:13px 15px 11px; border:1px solid rgba(213,47,59,.4); background:linear-gradient(145deg,rgba(26,17,18,.97),rgba(12,10,10,.97)); box-shadow:0 16px 50px rgba(0,0,0,.42),inset 0 0 28px rgba(213,47,59,.05); backdrop-filter:blur(16px); transition:box-shadow .25s ease,border-color .25s ease; }
 .floating-player:hover,.floating-player:focus-within,.floating-player.is-expanded { border-color:rgba(213,47,59,.68); box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 28px rgba(213,47,59,.11); }
 .floating-player-topline { display:none; align-items:center; justify-content:space-between; margin-bottom:9px; color:var(--dim); font:9px var(--mono); letter-spacing:.12em; }
 .floating-player-topline small { color:var(--dim); font:inherit; }

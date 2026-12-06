@@ -407,12 +407,18 @@ preloadNext();
 
 const floatingPlayer = document.getElementById("floating-player");
 const playerExpandToggle = document.getElementById("player-expand-toggle");
+const mobilePlayerLayout = window.matchMedia("(max-width: 700px)");
 function setPlayerExpanded(expanded) {
   floatingPlayer.classList.toggle("is-expanded", expanded);
   floatingPlayer.classList.toggle("is-collapsed", !expanded);
   playerExpandToggle.setAttribute("aria-expanded", String(expanded));
   playerExpandToggle.setAttribute("aria-label", expanded ? "Hide player controls" : "Show player controls");
 }
+if (mobilePlayerLayout.matches) setPlayerExpanded(false);
+mobilePlayerLayout.addEventListener("change", (event) => {
+  if (event.matches) setPlayerExpanded(false);
+  else floatingPlayer.classList.remove("is-collapsed");
+});
 playerExpandToggle.addEventListener("click", () => {
   setPlayerExpanded(!floatingPlayer.classList.contains("is-expanded"));
 });

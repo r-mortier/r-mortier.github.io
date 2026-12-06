@@ -14,6 +14,8 @@
     <link rel="stylesheet" href="assets/css/themes.css" />
     <link rel="stylesheet" href="assets/css/market-ticker.css" />
     <link rel="stylesheet" href="assets/css/floating-player.css" />
+    <link rel="stylesheet" href="assets/css/terminal-professional.css" />
+    <link rel="stylesheet" href="assets/css/sections.css" />
     <script src="https://kit.fontawesome.com/b756c00e57.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
   </head>
@@ -41,6 +43,7 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a class="nav-link is-active" href="#home" data-section="home">home</a>
         <a class="nav-link" href="#terminal" data-section="terminal">terminal</a>
+        <a class="nav-link" href="#projects" data-section="projects">projects</a>
         <a class="nav-link" href="#friends" data-section="friends">circle</a>
       </nav>
     </header>
@@ -58,7 +61,7 @@
           <div class="portrait-frame"><img id="dc-pfp" src="assets/img/pfp.jpg" alt="R. profile picture" /></div>
           <span class="portrait-label">currently<br /><strong>#onthegrind</strong></span>
         </div>
-        <span class="section-index">01 <i></i> 03</span>
+        <span class="section-index">01 <i></i> 04</span>
       </section>
 
       <section id="terminal" class="page-section terminal-section" aria-labelledby="terminal-title">
@@ -69,22 +72,56 @@
         <div class="terminal-window">
           <div class="terminal-bar">
             <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>r@mortier.dev: ~</span>
-            <span class="terminal-status">interactive</span>
+            <span class="terminal-tab"><i class="fa-solid fa-terminal" aria-hidden="true"></i> profile <span>/</span> shell</span>
+            <span class="terminal-status"><i></i> ONLINE</span>
+          </div>
+          <div class="terminal-context" aria-label="Session information">
+            <span><b>USER</b> r@mortier.dev</span><span><b>PATH</b> ~/profile</span><span class="terminal-runtime">interactive session</span>
           </div>
           <div class="terminal-body">
             <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-relevant="additions text">
-              <p class="terminal-welcome">Welcome! Type <code>help</code> to explore.</p>
+              <p class="terminal-welcome">Welcome to <strong>mortier.dev</strong></p>
+              <p class="terminal-onboarding">A small interactive profile. Run <code>help</code> to see what you can explore.</p>
             </div>
             <form id="terminal-form" class="terminal-form" autocomplete="off">
               <label for="terminal-input"><span aria-hidden="true">r@mortier.dev:~$</span><span class="sr-only">Enter a command</span></label>
-              <input id="terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="try: me interests" />
-              <button type="submit" class="sr-only">Run command</button>
+              <input id="terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="Type a command…" />
+              <button type="submit" class="terminal-submit" aria-label="Run command"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
             </form>
           </div>
-          <p class="terminal-hint">try <button type="button" class="terminal-suggestion" data-command="help">help</button> or <button type="button" class="terminal-suggestion" data-command="projects">projects</button></p>
+          <div class="terminal-footer">
+            <span class="terminal-keyhelp"><kbd>ENTER</kbd> run <i></i> <kbd>↑↓</kbd> history</span>
+            <div class="terminal-hint" aria-label="Suggested commands">
+              <span>TRY</span>
+              <button type="button" class="terminal-suggestion" data-command="help">help</button>
+              <button type="button" class="terminal-suggestion" data-command="me about">me about</button>
+              <button type="button" class="terminal-suggestion" data-command="projects">projects</button>
+              <button type="button" class="terminal-suggestion" data-command="circle">circle</button>
+              <button type="button" class="terminal-suggestion" data-command="links">links</button>
+              <button type="button" class="terminal-clear" id="terminal-clear" aria-label="Clear terminal output" title="Clear output"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+            </div>
+          </div>
         </div>
-        <span class="section-index">02 <i></i> 03</span>
+        <span class="section-index">02 <i></i> 04</span>
+      </section>
+
+      <section id="projects" class="page-section projects-section" aria-labelledby="projects-title">
+        <div class="section-intro">
+          <p class="kicker">built in the open</p>
+          <h2 id="projects-title">A few things<br /><em>in progress.</em></h2>
+        </div>
+        <div class="projects-panel">
+          <div class="terminal-bar">
+            <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal-tab"><i class="fa-brands fa-github" aria-hidden="true"></i> repositories <span>/</span> r-mortier</span>
+            <span class="terminal-status"><i></i> <span id="projects-sync-status">SYNCING</span></span>
+          </div>
+          <div class="projects-context"><span id="projects-count">Loading public repositories…</span><a href="https://github.com/r-mortier" target="_blank" rel="noopener noreferrer">GitHub profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+          <div id="projects-grid" class="projects-grid" aria-live="polite" aria-busy="true">
+            <p class="projects-state">Fetching public repositories from GitHub…</p>
+          </div>
+        </div>
+        <span class="section-index">03 <i></i> 04</span>
       </section>
 
       <section id="friends" class="page-section friends-section circle-section" aria-labelledby="friends-title">
@@ -92,11 +129,19 @@
           <p class="kicker">the people who make it personal</p>
           <h2 id="friends-title">The inner<br /><em>circle.</em></h2>
         </div>
-        <div class="circle-feature">
-          <span class="circle-feature-label">a person worth knowing</span>
-          <div class="pinned-friend" id="pinned-friend"></div>
+        <div class="circle-panel">
+          <div class="terminal-bar">
+            <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal-tab"><i class="fa-solid fa-users" aria-hidden="true"></i> circle <span>/</span> people</span>
+            <span class="terminal-status"><i></i> <span id="circle-count">01 PERSON</span></span>
+          </div>
+          <div class="circle-context"><span>GOOD PEOPLE, GOOD ENERGY</span><span>Hover or focus to slow the reel</span></div>
+          <div class="circle-window" id="friends-window" aria-label="People in R.'s circle">
+            <div class="friends-track" id="friends-track"></div>
+          </div>
+          <div class="circle-footer"><span>ADD PEOPLE IN <code>assets/js/friends.js</code></span><span class="circle-motion"><i></i> CONTINUOUS</span></div>
         </div>
-        <span class="section-index">03 <i></i> 03</span>
+        <span class="section-index">04 <i></i> 04</span>
       </section>
     </main>
 
@@ -123,6 +168,7 @@
     <nav class="section-dots" aria-label="Page sections">
       <a href="#home" class="section-dot is-active" data-section="home" aria-label="Go to home" aria-current="location"><span class="sr-only">Home</span></a>
       <a href="#terminal" class="section-dot" data-section="terminal" aria-label="Go to terminal"><span class="sr-only">Terminal</span></a>
+      <a href="#projects" class="section-dot" data-section="projects" aria-label="Go to projects"><span class="sr-only">Projects</span></a>
       <a href="#friends" class="section-dot" data-section="friends" aria-label="Go to circle"><span class="sr-only">Circle</span></a>
     </nav>
 
@@ -133,6 +179,7 @@
     <script src="assets/js/loadAssets.js"></script>
     <script src="assets/js/player.js"></script>
     <script src="assets/js/friends.js"></script>
+    <script src="assets/js/projects.js"></script>
     <script src="assets/js/terminal.js"></script>
     <script src="assets/js/loading.js"></script>
     <script src="assets/js/particles.js"></script>
