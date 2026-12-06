@@ -34,7 +34,7 @@
 .friend-card:hover { border-color:rgba(240,68,79,.48); background:var(--friend-wash,rgba(213,47,59,.04)); }
 .friend-card img { width:54px; height:54px; flex:0 0 54px; margin:0; border:1px solid var(--friend-color,rgba(213,47,59,.36)); border-radius:4px; object-fit:cover; }
 .friend-card div { display:grid; gap:5px; min-width:0; text-align:left; }
-.friend-card strong { overflow:hidden; color:var(--ink); font-size:13px; text-overflow:ellipsis; white-space:nowrap; }
+.friend-card strong { overflow:hidden; color:var(--friend-color,var(--ink)); font-size:13px; text-overflow:ellipsis; white-space:nowrap; }
 .friend-card span { overflow:hidden; color:var(--dim); font:9px/1.4 var(--mono); text-overflow:ellipsis; white-space:nowrap; }
 .circle-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:39px; padding:0 16px; color:var(--dim); font:8px var(--mono); letter-spacing:.08em; }
 .circle-footer code { color:var(--muted); font:inherit; letter-spacing:0; }

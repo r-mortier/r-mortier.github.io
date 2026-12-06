@@ -33,8 +33,8 @@ function friendCard(friend, decorative = false) {
   card.append(image, copy);
 
   const applyFriendColor = () => {
-    const color = window.extractImageColor?.(image) || friend.color;
-    if (!color) return;
+    // The per-person color in the data is the source of truth for the name and card accents.
+    const color = friend.color || "#e8e8e8";
     card.style.setProperty("--friend-color", color);
     card.style.setProperty("--friend-wash", `color-mix(in srgb, ${color} 12%, transparent)`);
     card.style.setProperty("--friend-shadow", `color-mix(in srgb, ${color} 20%, transparent)`);
