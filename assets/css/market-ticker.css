@@ -34,9 +34,11 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
 /* Fixed section navigation; the link target remains the real document section. */
 .section-dots { position:fixed; z-index:9; top:50%; right:clamp(12px,2.4vw,34px); display:flex; flex-direction:column; align-items:center; gap:9px; transform:translateY(-50%); }
 .section-dot .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-.section-dot { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; outline:none; }
+.section-dot { position:relative; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; outline:none; }
 .section-dot::before { content:""; width:6px; height:6px; border:1px solid var(--dim); border-radius:50%; background:var(--dim); opacity:.72; transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease; }
 .section-dot:hover::before,.section-dot:focus-visible::before { transform:scale(1.35); border-color:var(--red-bright); opacity:1; }
+.section-dot::after { content:attr(data-label); position:absolute; top:50%; right:calc(100% + 10px); z-index:12; padding:6px 9px; transform:translate(4px,-50%); border:1px solid rgba(213,47,59,.42); border-radius:4px; background:rgba(17,13,14,.98); box-shadow:0 8px 24px rgba(0,0,0,.4); color:var(--ink); font:9px var(--mono); letter-spacing:.08em; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .16s ease,transform .16s ease; }
+.section-dot:hover::after,.section-dot:focus-visible::after { transform:translate(0,-50%); opacity:1; }
 .section-dot.is-active::before { transform:scale(1.45); border-color:var(--red); background:var(--red); opacity:1; box-shadow:0 0 12px rgba(213,47,59,.55); }
 .section-dot:focus-visible { box-shadow:0 0 0 1px rgba(213,47,59,.55); }
 
@@ -75,4 +77,13 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
   .hero-portrait { opacity:.48; }
   .mix-controls { justify-content:space-between; }
 }
-@media(prefers-reduced-motion:reduce) { .section-dot::before { transition:none; } }
+/* Hover/focus story briefs reveal publisher summaries without leaving the page. */
+.ticker-preview { position:fixed; z-index:40; display:none; grid-template-columns:1fr; gap:8px; width:min(390px,calc(100vw - 24px)); max-height:min(420px,calc(100vh - 24px)); overflow:auto; padding:14px 16px; border:1px solid rgba(213,47,59,.42); border-radius:6px; background:rgba(17,13,14,.98); box-shadow:0 18px 48px rgba(0,0,0,.56),inset 0 1px rgba(255,255,255,.025); backdrop-filter:blur(16px); color:var(--ink); user-select:text; -webkit-user-select:text; }
+.ticker-preview.is-visible { display:grid; }
+.ticker-preview-meta { color:var(--red-bright); font:8px/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+.ticker-preview-title { color:var(--ink); font:500 13px/1.45 var(--sans); }
+.ticker-preview-summary { margin:0; color:var(--muted); font:10px/1.65 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+.ticker-preview-link { justify-self:start; margin-top:2px; color:var(--red-bright); font:9px var(--mono); text-decoration:none; }
+.ticker-preview-link:hover,.ticker-preview-link:focus-visible { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:600px) { .ticker-preview { width:calc(100vw - 20px); padding:12px; } }
+@media(prefers-reduced-motion:reduce) { .section-dot::before,.section-dot::after { transition:none; } }

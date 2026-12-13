@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/themes.css" />
     <link rel="stylesheet" href="assets/css/market-ticker.css" />
+    <link rel="stylesheet" href="assets/css/context-menu.css" />
+    <link rel="stylesheet" href="assets/css/music-visualizer.css" />
     <link rel="stylesheet" href="assets/css/floating-player.css" />
     <link rel="stylesheet" href="assets/css/terminal-professional.css" />
     <link rel="stylesheet" href="assets/css/sections.css" />
@@ -166,10 +168,10 @@
     </div>
 
     <nav class="section-dots" aria-label="Page sections">
-      <a href="#home" class="section-dot is-active" data-section="home" aria-label="Go to home" aria-current="location"><span class="sr-only">Home</span></a>
-      <a href="#terminal" class="section-dot" data-section="terminal" aria-label="Go to terminal"><span class="sr-only">Terminal</span></a>
-      <a href="#projects" class="section-dot" data-section="projects" aria-label="Go to projects"><span class="sr-only">Projects</span></a>
-      <a href="#friends" class="section-dot" data-section="friends" aria-label="Go to circle"><span class="sr-only">Circle</span></a>
+      <a href="#home" class="section-dot is-active" data-section="home" data-label="Home" aria-label="Go to home" aria-current="location"><span class="sr-only">Home</span></a>
+      <a href="#terminal" class="section-dot" data-section="terminal" data-label="Terminal" aria-label="Go to terminal"><span class="sr-only">Terminal</span></a>
+      <a href="#projects" class="section-dot" data-section="projects" data-label="Projects" aria-label="Go to projects"><span class="sr-only">Projects</span></a>
+      <a href="#friends" class="section-dot" data-section="friends" data-label="Circle" aria-label="Go to circle"><span class="sr-only">Circle</span></a>
     </nav>
 
     <canvas id="particles-canvas" aria-hidden="true"></canvas>
@@ -185,6 +187,7 @@
     <script src="assets/js/particles.js"></script>
     <script src="assets/js/cursorTrail.js"></script>
     <script src="assets/js/marketTicker.js"></script>
+    <script src="assets/js/contextMenu.js"></script>
     <script>
       const sections = document.querySelectorAll(".page-section");
       const navLinks = document.querySelectorAll(".nav-link");

@@ -45,5 +45,5 @@
   .floating-player #volume-slider { width:36px; }
 }
 /* Keep the decorative cursor above floating UI surfaces. */
-#custom-cursor { z-index:15; }
+#custom-cursor { z-index:1002; }
 @media(prefers-reduced-motion:reduce) { .floating-player,.player-details,.player-seek-row,.mini-progress,.mini-progress span,.player-expand-toggle i { transition:none; } }

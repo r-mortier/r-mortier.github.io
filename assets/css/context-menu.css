@@ -1,0 +1,13 @@
+/* Compact red-on-black context menu for right-click and keyboard access. */
+.custom-context-menu[hidden] { display:none; }
+.custom-context-menu { position:fixed; z-index:1000; display:grid; gap:3px; width:min(252px,calc(100vw - 16px)); max-height:calc(100vh - 16px); overflow:auto; padding:7px; border:1px solid rgba(213,47,59,.48); border-radius:6px; background:rgba(17,13,14,.98); box-shadow:0 18px 54px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.035); backdrop-filter:blur(16px); color:var(--ink); }
+.context-menu-title { padding:7px 9px 8px; border-bottom:1px solid rgba(213,47,59,.2); color:var(--red-bright); font:8px var(--mono); letter-spacing:.16em; text-transform:uppercase; }
+.context-menu-heading { padding:7px 9px 3px; color:var(--dim); font:8px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+.context-menu-separator { height:1px; margin:4px 3px; background:rgba(255,255,255,.08); }
+.context-menu-item { display:flex; align-items:center; width:100%; min-height:32px; gap:10px; padding:7px 9px; border:1px solid transparent; border-radius:3px; background:transparent; color:var(--ink); font:10px var(--mono); text-align:left; text-decoration:none; cursor:none; transition:background .15s ease,border-color .15s ease,color .15s ease; }
+.context-menu-item::before { content:""; width:5px; height:5px; flex:0 0 5px; border:1px solid var(--dim); border-radius:50%; transition:background .15s ease,border-color .15s ease; }
+.context-menu-item:hover,.context-menu-item:focus-visible { outline:none; border-color:rgba(213,47,59,.26); background:rgba(213,47,59,.1); color:var(--ink); }
+.context-menu-item:hover::before,.context-menu-item:focus-visible::before { border-color:var(--red-bright); background:var(--red-bright); }
+.context-menu-toast { position:fixed; z-index:1001; right:18px; bottom:18px; max-width:calc(100vw - 36px); padding:9px 12px; border:1px solid rgba(213,47,59,.42); border-radius:4px; background:rgba(17,13,14,.97); box-shadow:0 10px 28px rgba(0,0,0,.4); color:var(--ink); font:9px var(--mono); opacity:0; transform:translateY(5px); pointer-events:none; transition:opacity .16s ease,transform .16s ease; }
+.context-menu-toast.is-visible { opacity:1; transform:none; }
+@media(prefers-reduced-motion:reduce) { .context-menu-item,.context-menu-item::before,.context-menu-toast { transition:none; } }

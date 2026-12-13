@@ -1,0 +1,5 @@
+/* The frame and image breathe with the smoothed bass envelope. */
+.portrait-frame::after { animation-duration:var(--music-orbit-duration,18s); opacity:var(--music-orbit-opacity,.72); filter:drop-shadow(0 0 var(--music-orbit-glow,0px) rgba(240,68,79,.55)); }
+.portrait-frame img { transform:rotate(-7deg) scale(var(--music-image-scale,1)); filter:saturate(.9) brightness(var(--music-brightness,1)); transition:filter .6s ease,transform .12s linear; }
+.hero-portrait:hover .portrait-frame img { transform:rotate(-2deg) scale(1.025) scale(var(--music-image-scale,1)); filter:saturate(1.12) brightness(var(--music-brightness,1)); }
+@media(prefers-reduced-motion:reduce) { .portrait-frame img { transition:filter .6s ease; } }
