@@ -12,13 +12,9 @@ const miniProgress = document.querySelector(".mini-progress span");
 const fallbackArt = "assets/img/black.png";
 
 const trackNames = [
-  ["Playboi Carti", "24 Songs", "24Songs"], ["Yeat", "Cali", "Cali"], ["PIXY", "LEGACY", "LEGACY"],
-  ["mikeeysmind", "Ethereal", "Ethereal"], ["fakemink", "Look At Me", "LookAtMe"], ["LONOWN", "addiction", "addiction"],
-  ["ADTurnUp", "majestic", "majestic"], ["LONOWN", "worry", "worry"], ["LONOWN", "starly", "starly"],
-  ["SUNSHXNE", "I Lose It", "ILoseIt"], ["Yeat", "TURNMEUP", "TURNMEUP"], ["JBEE & Sillage", "90mph", "90mph"],
-  ["PIXY", "SHINIGAMI", "SHINIGAMI"], ["blaze", "rock u", "rocku"], ["lucidbeatz", "Let U Go", "LetUGo"],
-  ["BenzMuzik", "Can I Be", "CanIBe"], ["The Kid LAROI", "NIGHTS LIKE THIS", "NightLikeThis"], ["NXY0TAR0", "Porsche", "Porsche_slowed"],
-  ["hakeemos", "poison x mylancore", "poisonxmylancore"], ["NXYOツ", "KINDER", "KINDER"]
+  ["Yeat", "Cali", "Cali"], ["Yeat", "TURNMEUP", "TURNMEUP"], ["Ati242", "TAMPONTAMPONA", "TAMPONTAMPONA"],
+  ["PIXY", "LEGACY", "LEGACY"], ["PIXY", "SHINIGAMI", "SHINIGAMI"], ["famekmink", "Look At Me", "LookAtMe"],
+  ["Timar", "ADDICT", "ADDICT"], ["Anuel AA", "Little Demon", "LittleDemon"], ["Baby Gang", "Mentalité", "Mentalité"]
 ].map(([artist, title, file]) => ({ artist, title, path: `assets/music/${file}.mp3` }));
 
 function shuffleTracks(tracks) {
